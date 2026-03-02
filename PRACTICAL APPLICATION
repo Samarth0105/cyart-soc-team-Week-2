@@ -1,0 +1,76 @@
+Alert Management Practice
+Alert Classification Table
+Alert ID	Type	Priority	MITRE Tactic
+001	Phishing	High	T1566
+
+Test Alert: Phishing Email – Suspicious Link
+
+Alert Prioritization (CVSS)
+Alert	CVSS	Priority
+Log4Shell Exploit	9.8	Critical
+Port Scan	3.0	Low
+
+Wazuh Dashboard
+
+Created a pie chart showing Critical vs High alerts.
+Incident Ticket (TheHive)
+Title: [Critical] Ransomware Detected on Server-X
+Indicators:
+
+File: crypto_locker.exe
+
+IP: 192.168.1.50
+Priority: Critical
+Assignee: SOC Analyst
+
+Escalation Email
+
+A Critical ransomware alert was detected on Server-X involving execution of crypto_locker.exe. The affected system was immediately isolated to prevent lateral movement. Indicators include malicious file execution and outbound traffic to IP 192.168.1.50. Initial analysis suggests active encryption behavior. Evidence has been preserved, and containment actions are in progress. Escalating this incident to Tier-2 for advanced analysis, root cause identification, and recovery guidance.
+
+Response Documentation
+Investigation Log
+Timestamp	Action
+14:00	Endpoint isolated
+14:30	Memory dump collected
+Phishing Checklist
+
+ Email header analysis
+
+ Link reputation check (VirusTotal)
+
+ Identify affected users
+ Post-Mortem (50 words)
+
+The incident highlighted gaps in email filtering and user awareness. Improvements include better phishing detection rules, enhanced SOAR automation, and regular user security training. These measures will reduce response time and future risk.
+
+ Alert Triage Practice
+ Triage Table
+Alert ID	Description	Source IP	Priority	Status
+002	Brute-force SSH	192.168.1.100	Medium	Open
+Threat Intel Validation 
+
+AlienVault OTX analysis showed the source IP had previous brute-force activity reports. While no active exploitation was observed, the IP reputation justified continued monitoring and a Medium-priority classification.
+
+Evidence Preservation
+Chain of Custody
+Item	Description	Collected By	Date	Hash
+Memory Dump	Server-X Dump	SOC Analyst	2025-08-18	SHA256
+
+CAPSTONE PROJECT – ALERT-TO-RESPONSE
+Detection Table
+Time	Source IP	Alert	MITRE
+11:00	192.168.1.100	VSFTPD exploit	T1190
+Response Actions
+
+VM isolated
+
+Attacker IP blocked using CrowdSec
+
+Verified via ping failure
+Incident Report 
+
+A VSFTPD backdoor exploit was simulated against a vulnerable system. Wazuh successfully detected the exploitation attempt and generated a high-severity alert. The SOC team triaged the incident, isolated the affected VM, and blocked the attacker’s IP using CrowdSec. Evidence was preserved following proper chain-of-custody procedures. No data exfiltration or lateral movement was observed. Recommendations include patching vulnerable services, improving alert prioritization, and conducting regular SOC simulations to maintain readiness.
+
+Stakeholder Briefing (100 words)
+
+A simulated cyberattack was detected and contained without any business impact. Security monitoring systems identified malicious activity early, enabling rapid isolation and blocking of the attacker. No sensitive data was compromised. This exercise validated the effectiveness of our alert management and response processes. Continued monitoring, system hardening, and regular security testing are recommended.
