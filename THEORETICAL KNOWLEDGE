@@ -1,0 +1,123 @@
+Alert Priority Levels
+Core Concepts
+Priority Definitions
+
+Alert priority defines how urgently an alert must be handled based on impact and urgency.
+
+Priority	Description	Example
+Critical	Severe impact, active exploitation	Ransomware encryption
+High	Serious risk, limited spread	Unauthorized admin access
+Medium	Suspicious but controlled	Brute-force attempts
+Low	Informational	Port scan
+Assignment Criteria
+
+Alerts are prioritized using:
+
+Asset Criticality: Production server > Test VM
+
+Exploit Likelihood: Known CVE with public exploit
+
+Business Impact: Data loss, downtime, financial loss
+
+Example:
+Log4Shell (CVE-2021-44228) with CVSS 9.8 → Critical
+
+Scoring Systems
+
+CVSS: Industry standard risk scoring
+
+SOC Risk Scoring: Used in SIEMs (e.g., Splunk risk-based alerts)
+
+Key Objective
+
+Accurately prioritize alerts to ensure rapid response and efficient SOC operations.
+
+Learning References
+
+FIRST CVSS Guide
+
+NIST SP 800-61
+
+CISA Log4Shell alerts
+
+Incident Classification
+Core Concepts
+Incident Categories
+
+Incidents are classified based on attack type:
+
+Category	Example
+Malware	Ransomware execution
+Phishing	Credential harvesting email
+DDoS	Traffic flooding
+Insider Threat	Unauthorized data export
+Data Exfiltration	Sensitive data leakage
+Taxonomy & Frameworks
+
+MITRE ATT&CK: Technique-based mapping 
+
+ENISA Incident Taxonomy: Standardized incident categories
+
+VERIS: Consistent incident recording and sharing
+
+Contextual Metadata
+
+Incident records should include:
+
+Affected systems
+
+Timestamps
+
+Source IPs
+
+Indicators of Compromise (IOCs)
+
+Key Objective
+
+Enable faster investigation through structured classification and enriched incident data.
+
+Learning References
+
+MITRE ATT&CK
+
+ENISA Incident Taxonomy
+
+SANS Institute Reading Room
+
+Basic Incident Response
+Core Concepts
+Incident Response Lifecycle
+
+Preparation: Playbooks, tools, training
+
+Identification: Alert triage and validation
+
+Containment: Isolate affected systems
+
+Eradication: Remove malware or attacker access
+
+Recovery: Restore services
+
+Lessons Learned: Post-incident review
+
+Procedures
+
+System isolation
+
+Evidence preservation (memory dump, hashing)
+
+Secure communication
+
+SOAR-based automation
+
+Key Objective
+
+Respond effectively to security incidents using a structured lifecycle.
+
+Learning References
+
+NIST SP 800-61
+
+SANS Institute Incident Handler’s Handbook
+
+Let’s Defend Labs
